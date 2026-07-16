@@ -295,41 +295,113 @@ button:focus-visible {
 }
 
 /* Meny */
+.menu-group {
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.menu-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.menu-group-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--cream);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--tomato-deep);
+}
+
+.menu-group-note {
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  font-style: italic;
+  margin-top: -0.5rem;
+  margin-bottom: 1.25rem;
+  max-width: 44rem;
+}
+
 .menu-list {
   list-style: none;
 }
 
-.menu-list li {
+.menu-list--cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (min-width: 760px) {
+  .menu-list--cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.menu-item {
   display: flex;
   align-items: baseline;
-  gap: 1rem;
-  padding: 1.35rem 0;
+  gap: 0.6rem;
+  padding: 0.7rem 0;
   border-bottom: 1px solid var(--line);
 }
 
-.dish h3 {
-  font-size: 1.2rem;
+.menu-num {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.4rem;
+}
+
+.menu-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
   color: var(--cream);
 }
 
-.dish p {
-  font-size: 0.95rem;
+.menu-desc {
+  font-size: 0.88rem;
   color: var(--text-dim);
+  line-height: 1.4;
 }
 
-.dots {
-  flex: 1;
-  border-bottom: 1px dotted rgba(232, 226, 210, 0.25);
-  transform: translateY(-0.35rem);
-  min-width: 2rem;
-}
-
-.price {
+.menu-price {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--tomato-light);
   white-space: nowrap;
+}
+
+.menu-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.menu-choice-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tomato-light);
+  margin-bottom: 0.4rem;
+}
+
+.menu-choice-list {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .menu-note {
