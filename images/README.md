@@ -1,49 +1,48 @@
 # Bilder till sajten
 
-Mappen är tom idag — sajten är byggd för att se bra ut ändå (CSS-gradient
-i hero, "EK"-platshållare i galleriet). Lägg restaurangens bilder här med
-**exakt** dessa filnamn så plockas de upp automatiskt:
+Restaurangens riktiga bilder ligger nu här och används på sajten.
 
-| Filnamn        | Vilken bild                                  | Används till                    | Rekommenderad storlek |
-|----------------|-----------------------------------------------|----------------------------------|------------------------|
-| `hero.jpg`     | Interiör eller fasad, den bild som gör mest intryck | Bakgrund i hero-toppen           | Liggande, ≥1600 px bred |
-| `pizza-1.jpg`  | En pizza (valfri ordning)                     | Galleri "Ett smakprov"           | Kvadratisk, ≥800×800 px |
-| `pizza-2.jpg`  | En pizza                                      | Galleri                          | Kvadratisk, ≥800×800 px |
-| `pizza-3.jpg`  | En pizza                                      | Galleri                          | Kvadratisk, ≥800×800 px |
-| `pizza-4.jpg`  | En pizza                                      | Galleri                          | Kvadratisk, ≥800×800 px |
-| `mat-1.jpg`    | En husmanskost-rätt                           | Galleri                          | Kvadratisk, ≥800×800 px |
-| `mat-2.jpg`    | En husmanskost-rätt                           | Galleri                          | Kvadratisk, ≥800×800 px |
-| `mat-3.jpg`    | En husmanskost-rätt                           | Galleri                          | Kvadratisk, ≥800×800 px |
-| `mat-4.jpg`    | En husmanskost-rätt                           | Galleri                          | Kvadratisk, ≥800×800 px |
+## Logotyp
 
-## Så aktiverar du en bild — noll kodändringar krävs för galleriet
+- `logga.jpg` — jubileumsloggan (2011–2021). Visas uppe till vänster i
+  sidhuvudet, på en gräddvit platta så att den svarta loggan syns tydligt
+  mot den mörka menyraden.
 
-I `index.html`, i sektionen `#galleri`, ligger den riktiga `<img>`-taggen
-redan färdigskriven som en HTML-kommentar direkt under varje "EK"-ruta,
-t.ex.:
+## Galleri ("Ett smakprov")
 
-```html
-<div class="gallery-item placeholder">
-  <span aria-hidden="true">EK</span>
-  <!-- <img src="images/pizza-1.jpg" alt="Pizza från Engelbrekts kök" loading="lazy" width="800" height="800"> -->
-</div>
-```
+Galleriet visar åtta bilder i ett 4×2-rutnät. Ordningen i `index.html`
+under `#galleri` är:
 
-När du lagt in `pizza-1.jpg` i den här mappen: ta bort `<!--` och `-->`
-runt `<img>`-raden och radera `<span aria-hidden="true">EK</span>`-raden
-ovanför. Gör likadant för de andra sju bilderna. Bilderna dyker upp i
-samma ordning som filnamnen ovan.
+| Filnamn       | Rätt                                   |
+|---------------|----------------------------------------|
+| `pizza-2.jpg` | Pizza med parmaskinka och ruccola      |
+| `mat-2.jpg`   | Grillad stek med pommes                 |
+| `mat-6.jpg`   | Plankstek                               |
+| `mat-3.jpg`   | Räksallad                               |
+| `mat-1.jpg`   | Wienerschnitzel                         |
+| `mat-5.jpg`   | Köttgryta (husmanskost)                 |
+| `mat-7.jpg`   | Raggmunk med bacon och lingon           |
+| `pizza-1.jpg` | Klassisk skinkpizza                     |
 
-## Hero-bilden
+`mat-4.jpg` (kycklinggryta med ris) finns i mappen men visas inte i
+galleriet just nu – byt gärna ut någon av rätterna mot den om du vill.
 
-`hero.jpg` refereras inte än i koden (hero-sektionen använder en
-CSS-gradient som bakgrund). Säg till om du vill att hero-bilden ska in
-som bakgrund — det är en liten CSS-ändring i `.hero` i `style.css`.
+## Byta eller lägga till en bild
+
+1. Lägg din nya `.jpg` i den här mappen.
+2. I `index.html`, under `#galleri`, ändra `src` och `alt` på den
+   `<img>`-rad du vill byta ut (eller lägg till en ny `<figure
+   class="gallery-item">` med samma mönster).
+3. Kör `npm run build` – Vite plockar upp bilden automatiskt.
 
 ## Tips
 
-- Spara som `.jpg`. Har du `.jpeg` eller `.png`, byt namn eller ändra
-  filändelsen i `src`-attributet.
-- Ungefär kvadratiska bilder ser bäst ut i galleriet — de beskärs till 1:1.
-- Stora bilder? Komprimera med t.ex. https://squoosh.app så laddar
-  sidan snabbt.
+- Ungefär kvadratiska bilder ser bäst ut i galleriet – de beskärs till 1:1.
+- Stora bilder? Komprimera med t.ex. https://squoosh.app så laddar sidan
+  snabbt. `pizza-1.jpg` (~170 kB) är störst just nu och tål att bantas.
+
+## Hero-bilden
+
+- `hero.jpg` — fasadbilden på hörnet. Används nu som bakgrund i hero-toppen,
+  mörkad från vänster med en gradient så att rubriken syns tydligt. Vill du
+  justera hur mörk/ljus den är, ändra gradienten i `.hero` i `style.css`.
