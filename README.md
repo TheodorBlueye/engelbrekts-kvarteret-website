@@ -79,3 +79,18 @@ Utöver detta, innan sajten går live:
 Mörk, grön-svart bas med en varm terrakotta-röd accentfärg och basilgrön
 ton i sportsektionen. Rubriker i serif (Lora), brödtext i Work Sans. Se
 `docs/plan/00-MASTER-PLAN.md` för bakgrunden till designvalen.
+
+## Deploy
+
+Sajten är live på GitHub Pages: **https://theodorblueye.github.io/engelbrekts-kvarteret-website/**
+
+Varje push till `master` triggar automatiskt `.github/workflows/deploy.yml`,
+som bygger sajten (`npm run build`) och publicerar `dist/` till GitHub Pages.
+Följ bygget under Actions-fliken i repot.
+
+### Byta till egen domän
+
+1. Köp en domän och peka en `CNAME`-post mot `theodorblueye.github.io`.
+2. Gå till repots **Settings → Pages → Custom domain** och ange domänen.
+3. Inget behöver ändras i `vite.config.js` — `base: './'` fungerar för både
+   github.io-adressen och en egen domän.
